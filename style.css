@@ -1,0 +1,607 @@
+:root {
+  --burgundy-deep: #24040b;
+  --burgundy-mid: #4a0817;
+  --burgundy-glow: #6d1025;
+  --cream-paper: #f6efe4;
+  --ivory-lined: #fbf7f0;
+  --ink-dark: #2c1317;
+  --ink-muted: #6e454b;
+  --gold-accent: #d4af37;
+  --gold-soft: #f0d78c;
+  --crimson-wax: #8b1226;
+  --spring-silky: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+button, [role="button"], a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--burgundy-deep);
+  color: var(--cream-paper);
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 70% 35%, var(--burgundy-glow) 0%, var(--burgundy-mid) 45%, var(--burgundy-deep) 100%);
+  transform: translateZ(0);
+}
+
+/* Subtle Vintage Damask Pattern Overlay */
+.damask-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f6efe4' fill-opacity='0.6'%3E%3Cpath d='M40 10c4 8 10 12 10 18s-4 10-10 10-10-4-10-10 6-10 10-18zm0 60c-4-8-10-12-10-18s4-10 10-10 10 4 10 10-6 10-10 18zM10 40c8-4 12-10 18-10s10 4 10 10-4 10-10 10-10-6-18-10zm60 0c-8 4-12 10-18 10s-10-4-10-10 4-10 10-10 10 6 18 10z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='80' cy='0' r='3'/%3E%3Ccircle cx='0' cy='80' r='3'/%3E%3Ccircle cx='80' cy='80' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  z-index: 0;
+  transform: translateZ(0);
+  contain: strict;
+}
+
+.font-script { font-family: 'Pinyon Script', cursive; }
+.font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-handwriting { font-family: 'Caveat', cursive; }
+
+/* Floating romantic dust particles */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatUp linear infinite;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+@keyframes floatUp {
+  0% { transform: translate3d(0, 105vh, 0) scale(0.7) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.4; }
+  100% { transform: translate3d(18px, -12vh, 0) scale(1.1) rotate(25deg); opacity: 0; }
+}
+
+/* Smooth Stage Transitions with Cross-Fade + Blur Dissolve */
+.stage {
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem 4rem;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 24px, 0) scale(0.97);
+  transition: opacity 0.85s var(--spring-silky), transform 0.85s var(--spring-silky), filter 0.85s var(--spring-silky);
+  will-change: opacity, transform, filter;
+}
+.stage.active {
+  display: flex;
+}
+.stage.visible {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+#stage-envelope {
+  justify-content: center;
+}
+
+/* Gentle organic floating animation */
+@keyframes gentleBreathe {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.breathe-idle {
+  animation: gentleBreathe 4.2s ease-in-out infinite;
+}
+
+/* Scroll Reveal for Story Sections */
+.story-section {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition: opacity 0.75s var(--spring-silky), transform 0.75s var(--spring-silky);
+  will-change: opacity, transform;
+  contain: layout style;
+}
+.story-section.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* True 3D Envelope Scene */
+.envelope-scene {
+  perspective: 1400px;
+  transition: transform 1.1s var(--spring-silky);
+  will-change: transform;
+}
+.envelope-scene.is-opened {
+  transform: translate3d(0, 72px, 0);
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(350px, 88vw);
+  height: 226px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.5s var(--spring-silky);
+  will-change: transform;
+}
+.envelope-wrapper:active {
+  transform: scale(0.96);
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f9f3e8 0%, #e9d9c4 100%);
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(139, 18, 38, 0.15);
+  overflow: hidden;
+  transform: translateZ(0px);
+}
+.envelope-pocket-left {
+  position: absolute;
+  inset: 0;
+  background: #efe3d1;
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+.envelope-pocket-right {
+  position: absolute;
+  inset: 0;
+  background: #eadbc6;
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+.envelope-pocket-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f3e7d5 0%, #e4cfb6 100%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  z-index: 5;
+  filter: drop-shadow(0 -3px 6px rgba(0,0,0,0.09));
+  pointer-events: none;
+}
+
+/* 3D Flap with backface-visibility */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: linear-gradient(180deg, #fbf6ed 0%, #ecdbc6 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg) translateZ(2px);
+  transition: transform 1.05s var(--spring-silky), filter 0.8s ease;
+  z-index: 7;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.22));
+  will-change: transform;
+}
+.envelope-wrapper.opened .envelope-flap {
+  transform: rotateX(178deg) translateZ(-2px);
+  filter: drop-shadow(0 -2px 4px rgba(0,0,0,0.12));
+  z-index: 1;
+}
+
+/* Wax Seal with smooth pop & dissolve */
+.wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(12px);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c9203e 0%, #7c0c1f 65%, #4d0411 100%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 220, 220, 0.4);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-soft);
+  font-size: 1.4rem;
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  transition: transform 0.65s var(--spring-bounce), opacity 0.45s ease, filter 0.45s ease;
+  animation: sealPulse 2.6s ease-in-out infinite;
+}
+@keyframes sealPulse {
+  0%, 100% { box-shadow: 0 8px 18px rgba(0,0,0,0.5), 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50% { box-shadow: 0 10px 22px rgba(0,0,0,0.6), 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+.envelope-wrapper.opened .wax-seal {
+  transform: translate(-50%, -85%) scale(1.45) translateZ(20px);
+  opacity: 0;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Card Rising Smoothly Out of Envelope */
+.envelope-card {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 14px;
+  height: 192px;
+  background: var(--ivory-lined);
+  color: var(--ink-dark);
+  border-radius: 8px;
+  padding: 1.25rem;
+  z-index: 3;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #e2d1ba;
+  transform: translate3d(0, 0, 1px) scale(0.96);
+  transition: transform 1.2s var(--spring-silky) 0.28s, box-shadow 1.2s ease 0.28s;
+  will-change: transform;
+}
+.envelope-wrapper.opened .envelope-card {
+  transform: translate3d(0, -148px, 16px) scale(1.04);
+  box-shadow: 0 26px 55px rgba(0,0,0,0.5);
+  z-index: 9;
+}
+
+/* Polaroids Fanning Out Smoothly From Behind Envelope */
+.reveal-polaroid {
+  opacity: 0;
+  filter: blur(3px);
+  transition: transform 1.25s var(--spring-bounce) 0.45s, opacity 0.9s ease 0.45s, filter 0.9s ease 0.45s;
+  will-change: transform, opacity;
+}
+.reveal-polaroid.from-left {
+  transform: translate3d(130px, 25px, 0) scale(0.65) rotate(6deg);
+}
+.reveal-polaroid.from-right {
+  transform: translate3d(-130px, 25px, 0) scale(0.65) rotate(-6deg);
+}
+.reveal-polaroid.show-left {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, -18px, 0) scale(1) rotate(-10deg);
+}
+.reveal-polaroid.show-right {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, -18px, 0) scale(1) rotate(8deg);
+}
+
+/* Polaroid Card */
+.polaroid {
+  background: #fcfaf5;
+  padding: 10px 10px 26px;
+  border-radius: 4px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  color: var(--ink-dark);
+  transition: transform 0.55s var(--spring-silky), box-shadow 0.55s ease;
+  cursor: pointer;
+  will-change: transform;
+}
+.polaroid:hover {
+  transform: translate3d(0, -10px, 0) scale(1.06) rotate(0deg) !important;
+  box-shadow: 0 26px 48px rgba(0, 0, 0, 0.62);
+  z-index: 30 !important;
+}
+.journey-flip-card {
+  perspective: 1500px;
+  contain: layout style;
+  cursor: pointer;
+  transition: transform 0.55s var(--spring-silky);
+  will-change: transform;
+}
+.journey-flip-card:hover {
+  transform: translate3d(0, -10px, 0) scale(1.04) rotate(0deg) !important;
+  z-index: 30 !important;
+}
+.journey-flip-card .polaroid:hover {
+  transform: none !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Lined Letter Paper */
+.lined-paper {
+  background-color: var(--ivory-lined);
+  background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(139, 18, 38, 0.14) 28px);
+  line-height: 28px;
+  color: var(--ink-dark);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+  border-left: 3px solid rgba(139, 18, 38, 0.35);
+  transition: transform 0.6s var(--spring-silky);
+}
+.lined-paper:not(.flip-face-back):hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* Oval Cameo Frame */
+.cameo-frame {
+  border-radius: 50% / 44%;
+  border: 6px solid var(--gold-accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 15px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: transform 0.6s var(--spring-silky);
+}
+.cameo-frame:hover {
+  transform: scale(1.03);
+}
+
+/* Spinning Vinyl */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.vinyl-spinning {
+  animation: spinSlow 6s linear infinite;
+}
+.vinyl-paused {
+  animation-play-state: paused;
+}
+
+/* Flipbook 3D Spread */
+.flipbook-container {
+  perspective: 1600px;
+}
+/* Cute Envelope Flower Burst Particles */
+.flower-burst-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 55;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  will-change: transform, opacity;
+}
+
+/* Elegant Initial Page-Open Blur & Fade-In */
+.intro-blur-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: radial-gradient(circle at center, rgba(74, 8, 23, 0.45) 0%, rgba(24, 2, 7, 0.85) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 1.3s var(--spring-silky), backdrop-filter 1.3s var(--spring-silky);
+}
+.intro-blur-veil.revealed {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+@keyframes elegantFocusIn {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate3d(0, 14px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.entrance-focus {
+  animation: elegantFocusIn 1.35s var(--spring-silky) both;
+}
+
+/* Corner Burgundy Flowers */
+.corner-flower {
+  position: fixed;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  opacity: 0.95;
+  will-change: transform;
+  transform-origin: center center;
+}
+@keyframes cornerSwayTL {
+  0%, 100% { transform: scaleY(-1) rotate(0deg); }
+  50% { transform: scaleY(-1) rotate(2deg); }
+}
+@keyframes cornerSwayBR {
+  0%, 100% { transform: scaleX(-1) rotate(0deg); }
+  50% { transform: scaleX(-1) rotate(-2deg); }
+}
+.corner-flower-tl {
+  top: 0;
+  left: 0;
+  animation: cornerSwayTL 6s ease-in-out infinite;
+}
+.corner-flower-br {
+  bottom: 0;
+  right: 0;
+  animation: cornerSwayBR 6s ease-in-out infinite;
+}
+.corner-flower-bl {
+  bottom: 0;
+  left: 0;
+  opacity: 0.85;
+  animation: cornerSwayBR 7s ease-in-out infinite reverse;
+}
+.floral-trim-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 64px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.92;
+  background-image: url("assets/images/flower-bg.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: auto 100%;
+  transform: scaleY(-1);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+.floral-trim-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 64px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.92;
+  background-image: url("assets/images/flower-bg.png");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: auto 100%;
+  filter: drop-shadow(0 -6px 14px rgba(0, 0, 0, 0.45));
+}
+@media (min-width: 640px) {
+  .floral-trim-top, .floral-trim-bottom { height: 84px; }
+}
+
+/* Gold Dust Cursor Trail */
+.gold-dust {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #d4af37 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(240, 215, 140, 0.85);
+  animation: dustFade 0.9s ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes dustFade {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+  100% { transform: translate(-50%, -18px) scale(0.2); opacity: 0; }
+}
+
+/* 3D Flipbook Page-Turn Hinge on Spiral */
+.flipbook-page-animate {
+  transform-origin: right center;
+  transition: opacity 0.35s ease, transform 0.55s var(--spring-silky);
+  will-change: transform, opacity;
+}
+.flipbook-page-animate.turning-next {
+  opacity: 0;
+  transform: perspective(1200px) rotateY(-22deg) scale(0.97);
+}
+.flipbook-page-animate.turning-prev {
+  opacity: 0;
+  transform: perspective(1200px) rotateY(16deg) scale(0.97);
+}
+
+/* Love Reason Card Pop */
+@keyframes reasonShuffle {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(0.94) rotate(-2deg); opacity: 0.6; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.reason-animating {
+  animation: reasonShuffle 0.45s var(--spring-bounce);
+}
+
+.spiral-rings {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 24px;
+  z-index: 20;
+}
+.spiral-ring {
+  width: 26px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3e1a9 0%, #b58d2d 50%, #6e5211 100%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+}
+
+/* Polka-dot Burgundy Strip */
+.polka-strip {
+  background-color: #5e0c1d;
+  background-image: radial-gradient(#f6efe4 16%, transparent 17%);
+  background-size: 20px 20px;
+}
+
+/* Smooth Modal Pop & Photo Zoom */
+.modal-backdrop {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: opacity 0.4s var(--spring-silky), backdrop-filter 0.4s ease;
+  will-change: opacity;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  backdrop-filter: blur(10px);
+}
+.modal-card {
+  opacity: 0;
+  transform: scale(0.72) translateY(28px) rotate(-2deg);
+  transition: transform 0.55s var(--spring-bounce), opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+.modal-backdrop.open .modal-card {
+  opacity: 1;
+  transform: scale(1) translateY(0) rotate(0deg);
+}
+#modal-img {
+  transition: opacity 0.25s ease, transform 0.35s var(--spring-silky);
+}
+/* 3D Polaroid Flip Card inside Lightbox */
+.flip-scene {
+  perspective: 1500px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.8s var(--spring-silky);
+  will-change: transform;
+}
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: relative;
+  transform: rotateY(0deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: auto;
+}
+.flip-card-inner.is-flipped .flip-face {
+  pointer-events: none;
+}
+.flip-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+  overflow-y: auto;
+}
+.flip-card-inner.is-flipped .flip-face-back {
+  pointer-events: auto;
+}
